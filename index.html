@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0eee6">
+  <meta name="description" content="Hugh Maxwell Dumago’s portfolio for AI video editing and post-production.">
+  <title>Hugh Maxwell Dumago — AI Video Editor</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="project-data.js"></script>
+  <script defer src="video-source.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#work">Skip to work</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top">Hugh Maxwell Dumago</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#featured">Featured</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" id="about" aria-labelledby="site-title">
+      <div class="intro-identity">
+        <h1 id="site-title">Hugh Maxwell<br> Dumago</h1>
+      </div>
+      <div class="intro-copy">
+        <p>I edit AI-generated ads, creator-style videos, and animation.</p>
+        <button type="button" data-open-about aria-haspopup="dialog" aria-controls="about-dialog">About my work</button>
+      </div>
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="featured-title">
+      <div class="feature-copy">
+        <h2 class="section-label" id="featured-title">Featured work</h2>
+        <div class="project-copy" aria-live="polite" aria-atomic="true">
+          <h3 id="project-title">The Fleece Company</h3>
+          <p class="project-meta"><span id="project-type">Stick animation</span><span id="project-duration" hidden></span></p>
+          <p id="project-description">A revised stick-animation test edit.</p>
+        </div>
+        <div class="feature-controls">
+          <button type="button" id="view-project" aria-haspopup="dialog">Watch video</button>
+          <div class="step-controls" aria-label="Browse featured work">
+            <button id="previous-project" type="button" aria-label="Previous project"><span class="chevron previous" aria-hidden="true"></span></button>
+            <button id="next-project" type="button" aria-label="Next project"><span class="chevron next" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="feature-media" data-portrait>
+        <button class="screen" id="featured-still" type="button" aria-haspopup="dialog" aria-label="Watch video: The Fleece Company">
+          <img class="project-image" src="assets/portfolio/fleece-company-stick-animation.jpg" alt="Illustrated factory smokestacks above a stick-figure character in bed" width="640" height="1146" fetchpriority="high">
+          <span class="screen-play" aria-hidden="true"></span>
+          <span id="project-media-label" class="screen-note" hidden>Concept still</span>
+        </button>
+        <div class="featured-picker" id="featured-picker" role="group" aria-label="Choose a featured project"></div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="section-label" id="work-title">Project index</h2>
+      <div class="work-filters" id="work-filters" role="group" aria-label="Filter projects by format" hidden></div>
+      <div class="work-grid" id="project-index"></div>
+      <p class="work-empty" id="work-empty" role="status" hidden>No projects in this format.</p>
+      <template id="project-template">
+        <button class="project-card" type="button" aria-haspopup="dialog">
+          <span class="card-still"><img alt="" loading="lazy"><span class="card-play screen-play" aria-hidden="true" hidden></span></span>
+          <span class="card-caption">
+            <span class="card-title"></span>
+            <span class="card-type"></span>
+          </span>
+        </button>
+      </template>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <h2 class="section-label" id="services-title">Services</h2>
+      <dl class="services-list">
+        <div>
+          <dt>AI video editing</dt>
+          <dd>Build a continuous edit from generated shots, with attention to timing, motion, and continuity.</dd>
+        </div>
+        <div>
+          <dt>Ads and sales videos</dt>
+          <dd>Cut product footage, dialogue, and captions for social ads and video sales letters.</dd>
+        </div>
+        <div>
+          <dt>Post-production</dt>
+          <dd>Finish an existing edit with sound, color, captions, and the delivery formats you need.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-label" id="contact-title">Contact</h2>
+      <div class="contact-layout">
+        <div class="contact-copy">
+          <p>Tell me what you’re making, what footage you have, and when you need the cut.</p>
+          <a href="mailto:ayanosuzuki04@gmail.com" data-contact-link>ayanosuzuki04@gmail.com</a>
+        </div>
+        <form class="contact-form" id="contact-form" action="mailto:ayanosuzuki04@gmail.com" method="post" enctype="text/plain">
+          <label class="form-field">
+            <span>Name</span>
+            <input name="name" autocomplete="name" required>
+          </label>
+          <label class="form-field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="form-field">
+            <span>Project type</span>
+            <select name="projectType" required>
+              <option value="" selected disabled>Choose a project type</option>
+              <option value="AI video editing">AI video editing</option>
+              <option value="Short-form ad">Short-form ad</option>
+              <option value="Video sales letter">Video sales letter</option>
+              <option value="Post-production">Post-production</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Project details</span>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button type="submit" aria-describedby="contact-form-note">Open email draft</button>
+          <p class="form-note" id="contact-form-note">Your email app opens with the project details filled in.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>Hugh Maxwell Dumago</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-head">
+      <span id="dialog-type"></span>
+      <button type="button" data-close-dialog autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="dialog-media">
+      <img id="dialog-image" alt="" width="1536" height="1024">
+      <video id="dialog-video" controls playsinline preload="metadata" hidden></video>
+      <iframe id="dialog-frame" title="Film player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+    </div>
+    <div class="dialog-copy">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <a id="dialog-external" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in Google Drive</a>
+    </div>
+  </dialog>
+
+  <dialog id="about-dialog" aria-labelledby="about-dialog-title">
+    <div class="dialog-head">
+      <h2 id="about-dialog-title">About my work</h2>
+      <button type="button" data-close-about autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="dialog-copy">
+      <p>I start with the script or reference and decide what each shot needs to communicate. I assemble the footage, check the cuts for continuity, and make a finishing pass for sound and captions.</p>
+    </div>
+  </dialog>
+</body>
+</html>
