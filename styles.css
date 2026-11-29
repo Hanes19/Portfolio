@@ -1,6 +1,4 @@
-@font-face { font-family: "Barlow Condensed"; src: url("assets/barlow-condensed-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Space Mono"; src: url("assets/space-mono-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Inter; src: url("assets/inter-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&family=Inter:wght@400&family=Space+Mono&display=swap");
 
 :root {
   color-scheme: light;
