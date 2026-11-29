@@ -26,18 +26,18 @@ a { color: inherit; }
 .skip-link:focus { transform: translateY(0); }
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.6rem; border-bottom: 1px solid var(--line); }
 .wordmark { font-family: var(--display); font-size: 1.9rem; font-weight: 900; line-height: 1; text-decoration: none; text-transform: uppercase; }
-.site-header nav { display: flex; align-items: center; gap: clamp(.55rem, 2.7vw, 2.5rem); }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(.55rem, 2.7vw, 2.5rem); }
 .site-header nav a { padding-block: .55rem; font-size: .9rem; text-underline-offset: .32em; }
 .site-header nav a:not(:hover) { text-decoration-color: transparent; }
 
-.intro, .featured, .work, .services, .contact { scroll-margin-top: 1rem; }
+.intro, .featured, .work, .workflow, .services, .contact { scroll-margin-top: 1rem; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr); gap: 2rem; align-items: end; padding-block: clamp(1.9rem, 4vw, 3.5rem); border-bottom: 1px solid var(--ink); }
 h1, .project-copy h3, .dialog-copy h2 { margin: 0; font-family: var(--display); font-weight: 900; line-height: .91; }
 h1 { font-size: clamp(3.1rem, 7.25vw, 6.85rem); letter-spacing: -.025em; }
 .intro-copy { justify-self: end; width: min(100%, 31ch); }
 .intro-copy p { margin: 0; font-size: clamp(1rem, 1.6vw, 1.4rem); line-height: 1.4; }
-.intro-copy button { padding: .35rem 0; margin-top: .55rem; color: var(--ink); background: transparent; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
-.intro-copy button:hover { color: #455013; }
+.workflow-link { display: inline-block; padding: .35rem 0; margin-top: .55rem; text-underline-offset: .25em; }
+.workflow-link:hover { color: #455013; }
 
 .featured { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.55fr); gap: clamp(1.2rem, 3.5vw, 3.5rem); margin-top: .85rem; }
 .feature-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-block: .45rem .15rem; }
@@ -78,7 +78,7 @@ h1 { font-size: clamp(3.1rem, 7.25vw, 6.85rem); letter-spacing: -.025em; }
 .feature-media[data-portrait]:has(.featured-picker[hidden]) { grid-template-columns: minmax(0, 1fr); max-width: 18rem; }
 
 .work { margin-top: clamp(2.5rem, 6vw, 5.25rem); }
-.work > .section-label, .services > .section-label, .contact > .section-label { border-top: 1px solid var(--ink); padding-block: .85rem 1rem; }
+.work > .section-label, .workflow > .section-label, .services > .section-label, .contact > .section-label { border-top: 1px solid var(--ink); padding-block: .85rem 1rem; }
 .work-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
 .work-filters button { min-height: 2.35rem; padding: .35rem .62rem; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: .88rem; }
 .work-filters button:hover { border-color: var(--ink); }
@@ -98,7 +98,13 @@ h1 { font-size: clamp(3.1rem, 7.25vw, 6.85rem); letter-spacing: -.025em; }
 .card-type { color: var(--muted); font-size: .88rem; }
 .work-empty { color: var(--muted); margin: .6rem 0 0; }
 
-.services, .contact { margin-top: clamp(2.7rem, 6vw, 5.25rem); }
+.workflow, .services, .contact { margin-top: clamp(2.7rem, 6vw, 5.25rem); }
+.workflow-list { margin: 0; padding-inline-start: 2.5rem; list-style-type: decimal-leading-zero; }
+.workflow-list li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.workflow-list li::marker { color: var(--muted); font: .9rem var(--mono); }
+.workflow-step { display: grid; grid-template-columns: minmax(10rem, .8fr) minmax(0, 1.2fr); align-items: baseline; gap: .4rem 2rem; }
+.workflow-step h3 { margin: 0; font: 900 clamp(1.65rem, 2.85vw, 2.45rem)/1.02 var(--display); }
+.workflow-step p { max-width: 52ch; margin: 0; color: var(--muted); }
 .services-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); margin: 0; padding: .4rem 0; }
 .services-list div { border-bottom: 1px solid var(--line); padding-bottom: .95rem; }
 .services-list dt { font: 900 clamp(1.65rem, 3.05vw, 2.6rem)/.98 var(--display); }
@@ -121,9 +127,6 @@ h1 { font-size: clamp(3.1rem, 7.25vw, 6.85rem); letter-spacing: -.025em; }
 
 dialog { width: min(calc(100% - 1.5rem), 56rem); max-height: calc(100% - 1.5rem); border: 1px solid var(--ink); padding: 0; background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: rgb(23 27 20 / 78%); }
-#about-dialog { max-width: 33rem; }
-#about-dialog .dialog-head { border-bottom: 1px solid var(--line); }
-#about-dialog h2 { margin: 0; font: 900 1.55rem/1 var(--display); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .42rem .65rem; font: .8rem/1.4 var(--mono); }
 .dialog-head button { background: transparent; padding: .32rem .58rem; white-space: nowrap; }
 .dialog-head button span { font-size: 1.2em; line-height: 1; }
@@ -163,7 +166,7 @@ dialog::backdrop { background: rgb(23 27 20 / 78%); }
   .project-meta, #project-description { margin-top: .4rem; }
   .feature-controls { justify-content: space-between; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .services-list, .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .workflow-step, .services-list, .contact-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 26rem) {
