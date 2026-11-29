@@ -20,6 +20,7 @@
       <a href="#about">About</a>
       <a href="#featured">Featured</a>
       <a href="#work">Work</a>
+      <a href="#workflow">Workflow</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -32,7 +33,7 @@
       </div>
       <div class="intro-copy">
         <p>I edit AI-generated ads, creator-style videos, and animation. I’m proficient with Higgsfield, CapCut, Google Flow, Kling, Wan, and Seedance.</p>
-        <button type="button" data-open-about aria-haspopup="dialog" aria-controls="about-dialog">About my work</button>
+        <a class="workflow-link" href="#workflow">See my workflow</a>
       </div>
     </section>
 
@@ -76,6 +77,36 @@
           </span>
         </button>
       </template>
+    </section>
+
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+      <h2 class="section-label" id="workflow-title">Workflow</h2>
+      <ol class="workflow-list">
+        <li>
+          <div class="workflow-step">
+            <h3>Plan the story</h3>
+            <p>I start with a brief, script, or reference. I map the opening hook and decide what each shot needs to communicate.</p>
+          </div>
+        </li>
+        <li>
+          <div class="workflow-step">
+            <h3>Build the footage</h3>
+            <p>I select existing clips and generate shots where needed. I check them for consistent framing and movement.</p>
+          </div>
+        </li>
+        <li>
+          <div class="workflow-step">
+            <h3>Edit in CapCut</h3>
+            <p>I assemble the cut, refine the pacing, and check continuity. I finish the sound, color, and captions as needed.</p>
+          </div>
+        </li>
+        <li>
+          <div class="workflow-step">
+            <h3>Review and export</h3>
+            <p>I watch the full edit, make revisions, and export in the size and format the platform needs.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
@@ -156,14 +187,5 @@
     </div>
   </dialog>
 
-  <dialog id="about-dialog" aria-labelledby="about-dialog-title">
-    <div class="dialog-head">
-      <h2 id="about-dialog-title">About my work</h2>
-      <button type="button" data-close-about autofocus>Close <span aria-hidden="true">×</span></button>
-    </div>
-    <div class="dialog-copy">
-      <p>I start with the script or reference and decide what each shot needs to communicate. I assemble the footage, check the cuts for continuity, and make a finishing pass for sound and captions.</p>
-    </div>
-  </dialog>
 </body>
 </html>
