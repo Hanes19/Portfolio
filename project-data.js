@@ -1,6 +1,7 @@
 // Paste a Google Drive file link in driveUrl. Viewer access follows the file’s Drive settings.
 // For other sources, use videoUrl for MP4/WebM or embedUrl for YouTube/Vimeo.
 // Set featured: true to add a clip to the featured picker. Set portrait: true for vertical clips.
+// Set showInIndex: false to hide a clip from the project index.
 const portfolioProjects = [
   {
     slug: "fleece-company-stick-animation",
@@ -79,6 +80,7 @@ const portfolioProjects = [
   },
   {
     slug: "costco-influencer-ugc",
+    showInIndex: false,
     title: "Costco",
     type: "AI influencer UGC",
     image: "https://drive.google.com/thumbnail?id=1B6ON5vc_pnm-InZo4hMzSEIOE4JGba7F&sz=w720",
@@ -87,6 +89,7 @@ const portfolioProjects = [
   },
   {
     slug: "walmart-influencer-ugc",
+    showInIndex: false,
     title: "Walmart",
     type: "AI influencer UGC",
     image: "https://drive.google.com/thumbnail?id=13fFOeNU7_JnFMuaYnJxOOPnwva8u2Pxc&sz=w720",
@@ -95,6 +98,7 @@ const portfolioProjects = [
   },
   {
     slug: "macys-influencer-ugc",
+    showInIndex: false,
     title: "Macy’s",
     type: "AI influencer UGC",
     image: "https://drive.google.com/thumbnail?id=15cUlPv4xuC4nwV4JwdIvMjmikLya62oN&sz=w720",
@@ -103,6 +107,7 @@ const portfolioProjects = [
   },
   {
     slug: "sephora-influencer-ugc",
+    showInIndex: false,
     title: "Sephora",
     type: "AI influencer UGC",
     image: "https://drive.google.com/thumbnail?id=1ecAXre8VoRL9fZ3VLuzovzMyyp2IwOUy&sz=w720",
@@ -111,6 +116,7 @@ const portfolioProjects = [
   },
   {
     slug: "jiyu-influencer-ugc",
+    showInIndex: false,
     title: "Jiyu",
     type: "AI influencer UGC",
     image: "https://drive.google.com/thumbnail?id=1nxKbJTpXU_bV4cB2gbTPqYD_5hSemLpG&sz=w720",
