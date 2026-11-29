@@ -141,7 +141,8 @@
     return button;
   });
 
-  const cards = projects.map((project) => {
+  const indexProjects = projects.filter((project) => project.showInIndex !== false);
+  const cards = indexProjects.map((project) => {
     const card = projectTemplate.content.firstElementChild.cloneNode(true);
     card.toggleAttribute('data-portrait', Boolean(project.portrait));
     setPoster(card.querySelector('img'), project, false);
@@ -153,6 +154,7 @@
     projectIndex.append(card);
     return { card, category: project.category || project.type };
   });
+  workEmpty.hidden = cards.length > 0;
 
   const categories = [...new Set(cards.map(({ category }) => category).filter(Boolean))];
   if (categories.length > 1) {
