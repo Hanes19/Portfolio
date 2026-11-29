@@ -1,9 +1,4 @@
 (() => {
-  const aboutButton = document.querySelector('[data-open-about]');
-  const aboutDialog = document.querySelector('#about-dialog');
-  aboutButton.addEventListener('click', () => aboutDialog.showModal());
-  aboutDialog.querySelector('[data-close-about]').addEventListener('click', () => aboutDialog.close());
-
   const contactForm = document.querySelector('#contact-form');
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
